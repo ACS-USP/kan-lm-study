@@ -1,6 +1,6 @@
 {
   "artifact": "kan-lm-study",
-  "title": "Auditing and Benchmarking KAN Feed-Forward Layers in Small Language Models",
+  "title": "Kolmogorov–Arnold Networks for Small Language Models",
   "description": "Self-contained code + provenance artifact for the paper. Source is vendored under vendor/; model checkpoints are archived separately (see checkpoints/README.md) because of size.",
   "license": "MIT",
   "structure": {

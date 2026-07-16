@@ -17,8 +17,7 @@ pipeline_tag: text-generation
 
 # KAN-LM Study — Model Checkpoints
 
-Trained checkpoints for the paper **"Auditing and Benchmarking KAN Feed-Forward
-Layers in Small Language Models."** These are the model weights behind every
+Trained checkpoints for the paper **"Kolmogorov–Arnold Networks for Small Language Models."** These are the model weights behind every
 figure and table; the code, experiment scripts, and provenance manifest live in
 the companion repository.
 
@@ -78,7 +77,7 @@ Nemotron-ClimbMix (CC BY-NC 4.0, research use).
 
 ```bibtex
 @misc{alves2026kanlm,
-  title  = {Auditing and Benchmarking KAN Feed-Forward Layers in Small Language Models},
+  title  = {Kolmogorov--Arnold Networks for Small Language Models},
   author = {Alves, Felippe},
   year   = {2026},
   note   = {Code: https://github.com/ACS-USP/kan-lm-study}
