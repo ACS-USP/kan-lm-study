@@ -41,14 +41,14 @@
 \title{Kolmogorov--Arnold Networks for Small Language Models}
 \author{%
   Felippe Alves \\
-  Telus Digital Research Hub -- CIAAM \\
+  TELUS Digital Research Hub -- CIAAM \\
   Institute of Mathematics, Statistics and Computer Science \\
   University of São Paulo \\
   \texttt{felippe.pereira@usp.br}\\
   % \And
   \\
   Renato Vicente \\
-  Telus Digital Research Hub -- CIAAM \\
+  TELUS Digital Research Hub -- CIAAM \\
   Institute of Mathematics, Statistics and Computer Science \\
   University of São Paulo \\
   \texttt{rvicente@usp.br}
@@ -59,7 +59,7 @@
 \maketitle
 
 \begin{abstract}
-Kolmogorov--Arnold Networks (KANs) replace fixed node activations with learned one-dimensional edge functions, which makes them attractive both as interpretable components and as possible alternatives to transformer feed-forward networks. We evaluate these two premises separately. For interpretability, in a six-layer 10 million parameters scale B-spline KAN, all 884,736 feed-forward edge functions can be reconstructed and activity-ranked: most are active and nonlinear (87.8\% exceed the nonlinearity threshold \(\nls>0.1\), only 0.4\% are inactive), and the lowest-activity 20--25\% can be pruned for a negligible validation-loss increase, far outperforming random pruning---although a structured MLP neuron-pruning baseline tolerates comparable sparsity, so graceful FFN pruning is not unique to KANs. A grid-size sweep shows that the strongest functional-PCA and closed-form-fit summaries are properties of the low-capacity grid-2 basis (the per-edge function space is only six-dimensional there) rather than universal KAN behavior, and the full audit reproduces on a BabyLM grid-2 KAN, indicating the edge statistics are not specific to the one corpus. For the replacement premise, we move from a narrow custom corpus to a standardized testbed and find no consistent benchmark advantage. On BabyLM validation loss the gated and KAN-family feed-forward networks (SwiGLU, grouped Chebyshev, rational \grkan{}) all edge out a vanilla GELU MLP. Yet on standardized zero-shot benchmarks the architectures are benchmark-equivalent at the resolution of this study: across ten seeds and 59,875 BLiMP minimal pairs the accuracies span only 62.4--63.1\% with overlapping confidence intervals, EWoK sits at chance for every model, and the one robust effect---a \(+0.7\)-point \grkan{} edge on the main BLiMP suite---reverses on the BLiMP supplement, where the MLP is highest. Validation cross-entropy does not predict the benchmark ranking. Larger stress tests remain cautionary: a parameter-matched \mlpedge{} transformer underperforms an MLP on Wikitext-103, and corrected 286M-parameter \grkan{} runs remain below a SwiGLU MLP ClimbMix baseline even after a stabilized continuation. The strongest supported conclusion is therefore narrow but now standardized: KANs provide a practical, corpus-transferable audit interface for learned scalar transformations in small language models, while the tested KAN-family replacements show no consistent advantage over---and are benchmark-equivalent to---strong MLP baselines on standardized benchmarks, quality, and latency.
+Kolmogorov--Arnold Networks (KANs) replace fixed node activations with learned one-di\-men\-sion\-al edge functions, which makes them attractive both as interpretable components and as possible alternatives to transformer feed-forward networks. We evaluate these two premises separately. For interpretability, in a six-layer 10 million parameters scale B-spline KAN, all 884,736 feed-forward edge functions can be reconstructed and activity-ranked: most are active and nonlinear (87.8\% exceed the nonlinearity threshold \(\nls>0.1\), only 0.4\% are inactive), and the lowest-activity 20--25\% can be pruned for a negligible validation-loss increase, far outperforming random pruning---although a structured MLP neuron-pruning baseline tolerates comparable sparsity, so graceful FFN pruning is not unique to KANs. A grid-size sweep shows that the strongest functional-PCA and closed-form-fit summaries are properties of the low-capacity grid-2 basis (the per-edge function space is only six-dimensional there) rather than universal KAN behavior, and the full audit reproduces on a BabyLM grid-2 KAN, indicating the edge statistics are not specific to the one corpus. For the replacement premise, we move from a narrow custom corpus to a standardized testbed and find no consistent benchmark advantage. On BabyLM validation loss the gated and KAN-family feed-forward networks (SwiGLU, grouped Chebyshev, rational \grkan{}) all edge out a vanilla GELU MLP. Yet on standardized zero-shot benchmarks the architectures are benchmark-equivalent at the resolution of this study: across ten seeds and 59,875 BLiMP minimal pairs the accuracies span only 62.4--63.1\% with overlapping confidence intervals, EWoK sits at chance for every model, and the one robust effect---a \(+0.7\)-point \grkan{} edge on the main BLiMP suite---reverses on the BLiMP supplement, where the MLP is highest. Validation cross-entropy does not predict the benchmark ranking. Larger stress tests remain cautionary: a parameter-matched \mlpedge{} transformer underperforms an MLP on Wikitext-103, and corrected 286M-parameter \grkan{} runs remain below a SwiGLU MLP ClimbMix baseline even after a stabilized continuation. The strongest supported conclusion is therefore narrow but now standardized: KANs provide a practical, corpus-transferable audit interface for learned scalar transformations in small language models, while the tested KAN-family replacements show no consistent advantage over---and are benchmark-equivalent to---strong MLP baselines on standardized benchmarks, quality, and latency.
 \end{abstract}
 
 \begin{figure}[t]
@@ -142,7 +142,11 @@ where \(B_{i,k}\) is the learned B-spline basis for input channel \(i\). The mai
 \subsection{A post-hoc univariate diagnostic for MLP FFNs}
 \label{sec:mlp-edge}
 
-To obtain a descriptive MLP reference, we reconstruct an ``effective edge function'' for each scalar input-output probe through the MLP FFN. A standard MLP FFN computes \(\mathrm{FFN}(x)=W_{\mathrm{out}}\,\phi(W_{\mathrm{in}}x+b_{\mathrm{in}})+b_{\mathrm{out}}\), where \(\phi\) is GELU. For each output channel \(j\) and input channel \(i\), we define the effective edge as the scalar function
+To obtain a descriptive MLP reference, we reconstruct an ``effective edge function'' for each scalar input-output probe through the MLP FFN. A standard MLP FFN computes
+\[
+\mathrm{FFN}(x)=W_{\mathrm{out}}\,\phi(W_{\mathrm{in}}x+b_{\mathrm{in}})+b_{\mathrm{out}},
+\]
+where \(\phi\) is GELU. For each output channel \(j\) and input channel \(i\), we define the effective edge as the scalar function
 \[
 g_{j,i}(a)=W_{\mathrm{out}}[j,:]\,\phi\bigl(W_{\mathrm{in}}[:,i]\,a+b_{\mathrm{in}}\bigr)+b_{\mathrm{out}}[j],
 \]
@@ -156,19 +160,21 @@ The interpretability result is the clearest positive finding. In the B-spline KA
 
 Figure~\ref{fig:edge-evidence} replaces the aggregate-only bar chart with actual curve evidence. Representative edge functions are smooth and visually inspectable. The top fPCA components show the dominant archetypes: a smooth monotone component, an asymmetric smooth component, a bump-like component, and a small high-frequency perturbation. A functional PCA over edge curves shows that the top four components explain 99.9\% of curve variance in every layer. This figure is, however, largely a property of the grid-2 basis rather than of training: at grid size 2 each edge is a linear combination of only \(n_{\mathrm{basis}}+1=6\) shared functions (five B-splines plus the SiLU base), so the per-layer curve matrix has rank at most six and the top-four fPCA fraction is near-total for \emph{any} weights. A grid-size sweep (Section~\ref{sec:gridsweep}) confirms this: the top-four fraction falls from 99.9\% at grid 2 to 91\% at grid 5 and 75\% at grid 10, all at comparable validation loss. The low-dimensionality should therefore be read as a basis-capacity property of small-grid KANs, not as evidence that training uniquely compresses the function space.
 
-\begin{figure}[t]
+\begin{figure}[tp]
 \centering
-\begin{subfigure}{0.32\linewidth}
+\begin{subfigure}{0.86\linewidth}
 \centering
 \includegraphics[width=\linewidth]{edge_compare.pdf}
 \caption{Representative reconstructed edge curves.}
-\end{subfigure}\hfill
-\begin{subfigure}{0.32\linewidth}
+\end{subfigure}
+\par\medskip
+\begin{subfigure}{0.86\linewidth}
 \centering
 \includegraphics[width=\linewidth]{fpca_components.pdf}
 \caption{Top functional principal components.}
-\end{subfigure}\hfill
-\begin{subfigure}{0.32\linewidth}
+\end{subfigure}
+\par\medskip
+\begin{subfigure}{0.86\linewidth}
 \centering
 \includegraphics[width=\linewidth]{nls_hist.pdf}
 \caption{KAN and MLP effective-edge NLS.}
@@ -497,9 +503,11 @@ Sample standard deviation & 0.014\% & 0.090\% & 0.159\% & 0.153\% \\
 \centering
 \caption{Cross-corpus edge audit (Review~\#7, M3). Aggregate B-spline KAN grid-2 edge-function metrics on BabyLM Strict-Small (five seeds, 200-point reconstruction, identical code and settings to the GuppyLM audit), with a shared random-initialized control and the GuppyLM trained reference. Pooled over the six FFN layers and 884,736 edge functions per model. The trained BabyLM statistics match GuppyLM closely despite the different vocabulary (8,192 vs.\ 2,393), corpus, and objective; the random-init control confirms that closed-form approximability is training-induced while near-total top-four fPCA variance is basis-imposed at grid 2 on both corpora.}
 \label{tab:babylm-audit}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lccccc@{}}
 \toprule
-Model (grid 2) & Median NLS & Nonlin. \(>0.1\) & Inactive \(\leq0.01\) & Top-4 fPCA & Closed-form \(R^2{\geq}0.99\) \\
+Model (grid 2) & \shortstack{Median\\NLS} & \shortstack{Nonlin.\\\(>0.1\)} & \shortstack{Inactive\\\(\leq0.01\)} & \shortstack{Top-4\\fPCA} & \shortstack{Closed-form\\\(R^2{\geq}0.99\)} \\
 \midrule
 BabyLM trained (mean of 5 seeds) & 0.294 & 88.4\% & 0.44\% & 99.93\% & 92.8\% \\
 BabyLM random init (control)     & 0.272 & 88.7\% & 0.52\% & 99.93\% & 64.3\% \\

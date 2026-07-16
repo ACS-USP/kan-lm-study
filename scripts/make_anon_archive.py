@@ -54,8 +54,8 @@ SUBS = [
     ("Renato Vicente",                   "Anonymous Author"),
     ("felippe.pereira@usp.br",           "anonymous@example.org"),
     ("rvicente@usp.br",                  "anonymous@example.org"),
-    ("Telus Digital Research Hub -- CIAAM", "Anonymous Institution"),
-    ("Telus Digital Research Hub",       "Anonymous Institution"),
+    ("TELUS Digital Research Hub -- CIAAM", "Anonymous Institution"),
+    ("TELUS Digital Research Hub",       "Anonymous Institution"),
     ("University of S\\~{a}o Paulo",      "Anonymous University"),
     ("University of São Paulo",      "Anonymous University"),
     ("CIAAM",                            "ANON"),
@@ -72,7 +72,7 @@ SKIP_EXT = {".png", ".pdf", ".jpg", ".jpeg", ".gz", ".pt", ".bin",
 
 # Case-sensitive substrings; "Alves" (capital A) does NOT match "halves".
 VERIFY = ["felippe", "Felippe", "Alves", "Renato", "Vicente", "ACS-USP",
-          "HCAI-USP", "usp.br", "Telus", "CIAAM", "São Paulo",
+          "HCAI-USP", "usp.br", "TELUS", "CIAAM", "São Paulo",
           "Sao Paulo", "10.57967/hf/9264", "/Users/"]
 
 NOTICE = """ANONYMIZATION NOTICE -- reproducibility archive for double-blind review
