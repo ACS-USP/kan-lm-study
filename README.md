@@ -1,6 +1,6 @@
 # KAN-LM Study — Code and Reproduction Artifact
 
-Self-contained code + provenance artifact for **"Kolmogorov–Arnold Networks for Small Language Models."**
+Self-contained code + provenance artifact for **"Auditing and Benchmarking KAN Feed-Forward Layers in Small Language Models."**
 
 The paper separates two questions: (1) can KAN feed-forward edge functions be
 audited in a small LM (yes — and the audit is actionable and corpus-transferable),

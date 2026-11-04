@@ -1,6 +1,6 @@
 {
   "artifact": "kan-lm-study",
-  "title": "Kolmogorov–Arnold Networks for Small Language Models",
+  "title": "Auditing and Benchmarking KAN Feed-Forward Layers in Small Language Models",
   "description": "Self-contained code + provenance artifact for the paper. Source is vendored under vendor/; model checkpoints are archived separately (see checkpoints/README.md) because of size.",
   "license": "MIT",
   "structure": {
@@ -54,7 +54,7 @@
     {"id": "fig:prune-compare", "file": "figures/prune_compare.pdf", "script": "experiments/plot_prune_compare.py", "inputs": ["experiments/results/prune_curve/prune_curve.csv", "experiments/results/prune_mlp_curve/prune_mlp_curve.csv"], "reproducible_offline": true},
     {"id": "fig:scale-trajectories", "file": "figures/scale_bpb_trajectories.pdf", "script": "experiments/plot_scale_bpb_trajectories.py", "inputs": ["ClimbMix checkpoint BPB logs (see checkpoints archive)"], "reproducible_offline": false},
     {"id": "fig:edge-evidence", "file": "figures/edge_compare.pdf,figures/fpca_components.pdf,figures/nls_hist.pdf", "script": "vendor/kan-guppylm/kanprey/interpret.py (+ paper plot scripts)", "inputs": ["GuppyLM KAN grid-2 checkpoint"], "reproducible_offline": false},
-    {"id": "fig:babylm", "file": "figures/babylm_eval_summary.pdf", "script": "vendor/kan-guppylm/scripts (babylm eval + plot)", "inputs": ["babylm-eval per-seed reports"], "reproducible_offline": false},
+    {"id": "fig:babylm", "file": "figures/babylm_eval_summary.pdf", "script": "vendor/kan-guppylm/scripts (babylm eval + plot); per-seed numbers and all BLiMP/EWoK statistics verified offline via experiments/stats_babylm.py", "inputs": ["experiments/results/babylm_seed_stats/per_seed_accuracy.csv"], "reproducible_offline": true},
     {"id": "fig:small-quality", "file": "figures/guppylm_validation_errorbars.pdf", "inputs": ["GuppyLM training logs (val loss per seed)"], "reproducible_offline": false},
     {"id": "fig:nls-cross-domain", "file": "figures/nls_cross_domain.pdf", "inputs": ["GuppyLM MLP + Wikitext-103 GPT-2-small MLP checkpoints"], "reproducible_offline": false}
   ],
