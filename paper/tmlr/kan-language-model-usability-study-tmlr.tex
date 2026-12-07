@@ -641,7 +641,7 @@ The BabyLM validation cross-entropy differences among the four critical architec
 
 \begin{table}[htbp]
 \centering
-\caption{Systematic main-BLiMP significance tests for the three non-MLP critical architectures against the GELU MLP (\texttt{blimp\_filtered}, ten shared seeds 42--51). We report both Welch independent-sample and paired-by-seed two-sided \(t\)-tests, each with a Bonferroni correction across the three rows (\(\times 3\)). Only the \grkan{} effect survives correction, and only under the Welch test; under the paired-by-seed analysis no effect is multiplicity-robust. A lack of a detectable difference at this resolution is distinct from practical equivalence (the TOST analysis above).}
+\caption{Systematic main-BLiMP significance tests for the three non-MLP critical architectures against the GELU MLP (\texttt{blimp\_filtered}, ten shared seeds 42--51). We report both Welch independent-sample and paired-by-seed two-sided \(t\)-tests, each with a Bonferroni correction across the three rows (\(\times 3\)). Only the \grkan{} effect survives correction, and only under the Welch test; under the paired-by-seed analysis no effect is multiplicity-robust. A lack of a detectable difference at this resolution is distinct from practical equivalence (the TOST analysis above). All values in this table are reproduced offline from the committed per-seed accuracies by \texttt{experiments/stats\_babylm.py~--offline}.}
 \label{tab:paired-blimp}
 \begin{tabular}{@{}lccccc@{}}
 \toprule
